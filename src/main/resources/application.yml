@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: pdv-mercadinho
+  datasource:
+    url: jdbc:h2:file:./data/mercadinho
+    username: sa
+    password:
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 50
+  h2:
+    console:
+      enabled: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger
+
+pdv:
+  seed: true
+  fuso: America/Sao_Paulo
+  seguranca:
+    usuarios:
+      - { login: operador, senha: "${PDV_SENHA_OPERADOR:operador123}", perfil: OPERADOR }
+      - { login: gerente, senha: "${PDV_SENHA_GERENTE:gerente123}", perfil: GERENTE }
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/mercadinho}
+    username: ${DB_USER:mercadinho}
+    password: ${DB_PASSWORD:mercadinho}

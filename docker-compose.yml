@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: mercadinho
+      POSTGRES_USER: mercadinho
+      POSTGRES_PASSWORD: mercadinho
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mercadinho"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: jdbc:postgresql://db:5432/mercadinho
+      DB_USER: mercadinho
+      DB_PASSWORD: mercadinho
+      # Defina as senhas no ambiente ou em um arquivo .env; os padrões são só de demonstração.
+      PDV_SENHA_OPERADOR: ${PDV_SENHA_OPERADOR:-operador123}
+      PDV_SENHA_GERENTE: ${PDV_SENHA_GERENTE:-gerente123}
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

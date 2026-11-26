@@ -1,0 +1,10 @@
+target/
+data/
+*.iml
+.idea/
+.vscode/
+*.log
+frontend/node/
+frontend/node_modules/
+frontend/dist/
+.env

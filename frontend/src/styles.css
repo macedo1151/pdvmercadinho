@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f2; color: #1d2421; }
+.topo { display: flex; gap: 24px; align-items: center; padding: 12px 20px; background: #174d3a; color: #fff; }
+.topo a { color: #cfe3da; margin-right: 16px; text-decoration: none; }
+.topo a.ativo { color: #fff; border-bottom: 2px solid #fff; }
+main { max-width: 960px; margin: 0 auto; padding: 20px; }
+input, select, button { font: inherit; padding: 8px 10px; border-radius: 6px; border: 1px solid #b8c0bb; }
+button { background: #174d3a; border-color: #174d3a; color: #fff; cursor: pointer; }
+button.sec { background: #fff; color: #174d3a; }
+button:disabled { opacity: .5; }
+label { display: grid; gap: 4px; margin-bottom: 10px; }
+.codigo { width: 100%; font-size: 24px; padding: 14px; }
+table { width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #e3e7e4; text-align: left; }
+.num { text-align: right; }
+tr.cancelado td { text-decoration: line-through; color: #8a938e; }
+tr.alerta td { background: #fff5e0; }
+.total { display: flex; justify-content: space-between; align-items: baseline; font-size: 24px; }
+.total strong { font-size: 48px; }
+.atalhos, .formas, .linha { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; align-items: end; }
+.erro { color: #b3261e; font-weight: 600; }
+.ok { color: #174d3a; font-weight: 600; }
+.grande { font-size: 22px; }
+.overlay { position: fixed; inset: 0; background: #0008; display: grid; place-items: center; padding: 16px; }
+.modal { background: #fff; border-radius: 10px; padding: 20px; width: min(520px, 100%); max-height: 90vh; overflow: auto; }
+.modal header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.modal input, .modal select { width: 100%; }
+ul { list-style: none; padding: 0; }
+li { display: flex; justify-content: space-between; padding: 8px; border-radius: 6px; cursor: pointer; }
+li.ativo { background: #dcece4; }
+.caixa-fechado { max-width: 320px; }
